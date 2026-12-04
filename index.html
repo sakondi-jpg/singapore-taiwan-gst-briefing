@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Singapore &amp; Taiwan GST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trip handbook from the Stanford study-trip office, confident and practical
+   IDEA: a printed field guide with a Cardinal cover and two city chapters
+   PICTURE: Cardinal hero with the flight arc SIN to TPE; day-by-day agenda cards
+   COLOUR and TYPE: Cardinal #8C1515 lead, Palo Alto green for Singapore, plum for Taipei; Lora + Source Sans 3
+   LAYOUT: sticky chapter nav, one 860px reading column, host visits as cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#2e2d29,#efe9e4);--mute:light-dark(#5f574f,#b9afa6);--card:light-dark(#faf7f4,#211a17);--line:light-dark(#e6dfd8,#3a302b);--red:#8C1515;--redt:light-dark(#8C1515,#ff8f8f);--sg:#175E54;--tw:#620059;--tint:light-dark(#fbebeb,#3a1a1a);--sgt:light-dark(#e3efec,#13302b);--twt:light-dark(#efe3ee,#2d1529)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+h2,h3{font-family:Lora,Georgia,serif;line-height:1.12;text-wrap:balance;color:var(--redt)}
+a{color:var(--redt)}
+.wrap{max-width:860px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.scroll,pre{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(135deg,#8C1515 0%,#5e0e0e 70%,#3e0909 100%);color:#fff;padding:clamp(36px,6vw,72px) max(5vw,16px) 0;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;max-width:1100px}
+.kick{font-size:15px;font-weight:700;color:#f6c9c9}
+.hero h1{font-family:Lora,Georgia,serif;font-size:clamp(40px,7vw,68px);line-height:1.02;margin:8px 0 14px}
+.q{font-size:clamp(19px,2.4vw,24px);line-height:1.35;font-style:italic;color:#fde7e7;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.chips span{border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);border-radius:30px;padding:6px 16px;font-weight:700;white-space:nowrap}
+.chips b{color:#FEDD5C}
+.arc{width:100%;height:auto}
+.sky{display:block;width:100%;height:70px;margin-top:28px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.arc{max-width:320px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kick">Stanford GSB Global Study Trip · Winter 2026</div>
+      <h1>Singapore &amp; Taiwan</h1>
+      <p class="q">Is there a right way for governments and private companies to divide responsibility for driving healthcare innovation?</p>
+      <div class="chips"><span><b>Singapore</b> 13–16 Dec</span><span><b>Taipei</b> 16–21 Dec</span><span>13 host visits</span><span>32 travellers</span></div>
+    </div>
+    <svg class="arc" viewBox="0 0 340 220" role="img" aria-label="Flight path from Singapore to Taipei">
+      <path id="fp" d="M30 190 Q170 -30 310 120" stroke="#FEDD5C" stroke-width="3" fill="none" stroke-dasharray="9 8"/>
+      <circle cx="30" cy="190" r="11" fill="#FEDD5C"/><circle cx="310" cy="120" r="11" fill="#FEDD5C"/>
+      <text x="10" y="216" fill="#fff" font-size="17" font-weight="700" font-family="Source Sans 3,sans-serif">Singapore</text>
+      <text x="270" y="152" fill="#fff" font-size="17" font-weight="700" font-family="Source Sans 3,sans-serif">Taipei</text>
+      <g id="plane"><path d="M0 -14 L4 -4 L16 2 L16 6 L4 3 L3 12 L7 15 L7 17 L0 15 L-7 17 L-7 15 L-3 12 L-4 3 L-16 6 L-16 2 L-4 -4 Z" fill="#fff" transform="rotate(90)"/></g>
+    </svg>
+  </div>
+  <svg class="sky" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><g fill="#2a0505" opacity=".55"><rect x="0" y="30" width="60" height="40"/><rect x="66" y="12" width="40" height="58"/><rect x="112" y="38" width="70" height="32"/><rect x="188" y="5" width="34" height="65"/><rect x="228" y="26" width="80" height="44"/><rect x="314" y="16" width="44" height="54"/><rect x="364" y="40" width="90" height="30"/><rect x="460" y="8" width="38" height="62"/><rect x="504" y="30" width="66" height="40"/><rect x="576" y="18" width="50" height="52"/><rect x="632" y="36" width="84" height="34"/><rect x="722" y="2" width="36" height="68"/><rect x="764" y="24" width="74" height="46"/><rect x="844" y="14" width="46" height="56"/><rect x="896" y="34" width="88" height="36"/><rect x="990" y="10" width="40" height="60"/><rect x="1036" y="28" width="70" height="42"/><rect x="1112" y="16" width="88" height="54"/></g></svg>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1100px;margin:0 auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:8px 14px;border-radius:20px;min-height:40px;display:flex;align-items:center}
+.nav a:hover,.nav a.on{background:var(--tint);color:var(--redt)}
+.nav a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="in"><a href="#trip">Trip</a><a href="#know">Know before you go</a><a href="#how">The question</a><a href="#singapore">Singapore visits</a><a href="#taiwan">Taiwan visits</a><a href="#see">Things to see</a><a href="#compare">Compare</a></div></nav>
+
+<style>
+main h2{font-size:clamp(30px,4.5vw,42px);margin:0 0 12px}
+main h3{font-size:clamp(22px,3vw,27px);margin:30px 0 8px}
+main p{margin:0 0 14px}
+main ul,main ol{padding-inline-start:1.3em;margin:0 0 14px}
+main li{margin-bottom:5px}
+.band:nth-of-type(even){background:var(--card)}
+.tw{overflow-x:auto;margin:14px 0 20px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}
+th{background:var(--tint);color:var(--redt);text-align:left;font-weight:700;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+figure{margin:18px 0 24px}
+figure img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.pair figure{margin:8px 0}
+@media(max-width:760px){.pair{grid-template-columns:1fr}}
+.card.host{background:var(--bg);border:1px solid var(--line);border-left:6px solid var(--red);border-radius:14px;padding:6px 22px 14px;margin:20px 0}
+.singapore .card.host{border-left-color:var(--sg)}.taiwan .card.host{border-left-color:var(--tw)}
+.card.host h3{margin-top:16px}
+.card.host>p:first-of-type strong{display:inline-block;background:var(--tint);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:15.5px}
+.singapore .card.host>p:first-of-type strong{background:var(--sgt)}.taiwan .card.host>p:first-of-type strong{background:var(--twt)}
+.card.host ol{background:var(--card);border-radius:10px;padding:12px 16px 12px 2.2em}
+.sub{margin-top:6px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.jump a{font-size:15px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);border-radius:20px;padding:6px 12px;color:var(--ink)}
+.jump a:hover{border-color:var(--red);color:var(--redt)}
+footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:15px;text-align:center;border-top:1px solid var(--line)}
+</style>
+<main><section class="band trip" id="trip"><div class="wrap"><h2>Trip at a glance</h2>
+<p>Nine days, 32 travellers (30 students and 2 faculty): four days in Singapore, then five in Taipei. Times are local; both cities are UTC+8, 16 hours ahead of California.</p>
+<div class="pair"><figure class="itin"><img src="img/itin-sg.webp" alt="Singapore day-by-day agenda, 13 to 16 December" loading="lazy"></figure><figure class="itin"><img src="img/itin-tw.webp" alt="Taipei day-by-day agenda, 17 to 21 December" loading="lazy"></figure></div>
+
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Day</th>
+<th>City</th>
+<th>Business visits</th>
+<th>Culture and meals</th>
+<th>Dress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sun 13 Dec</td>
+<td>SFO → Singapore</td>
+<td>Kick-off and Welcome Meeting, 5:00-7:00 pm</td>
+<td>Airport bus to hotel; welcome dinner</td>
+<td>Travel clothes</td>
+</tr>
+<tr>
+<td>Mon 14 Dec</td>
+<td>Singapore</td>
+<td>NUS Medicine + Business School mixer, 9:00 am-12:30 pm; Synapxe + MOH, 3:00-5:00 pm</td>
+<td>Gardens by the Bay; dinner at Lau Pa Sat</td>
+<td>Business casual</td>
+</tr>
+<tr>
+<td>Tue 15 Dec</td>
+<td>Singapore</td>
+<td>Raffles Hospital, 9:30 am-12:00 pm; Bot MD, 1:00-2:30 pm; SingHealth, 3:00-4:00 pm; Fireside Panel with Colin Lim, 6:30-8:00 pm</td>
+<td>Bumboat cruise and Singapore Flyer; alumni dinner at RISE</td>
+<td>Business casual</td>
+</tr>
+<tr>
+<td>Wed 16 Dec</td>
+<td>Singapore → Taipei</td>
+<td>None</td>
+<td>Jewel Changi and the Rain Vortex; flight 3:00-8:00 pm; welcome snack boxes and dinner stipend</td>
+<td>Casual</td>
+</tr>
+<tr>
+<td>Thu 17 Dec</td>
+<td>Taipei</td>
+<td>Google Health, 10:00-11:30 am; President + Premier with lunch, 12:30-2:00 pm; NHIA, 2:00-3:45 pm</td>
+<td>Taipei cooking class, 4:30-6:30 pm; dinner</td>
+<td><strong>Business formal all day</strong></td>
+</tr>
+<tr>
+<td>Fri 18 Dec</td>
+<td>Taipei</td>
+<td>TMUH, 9:00-11:45 am; Healthcare VC + Founders Panel, 2:45-5:15 pm</td>
+<td>Taipei 101, 5:30-6:30 pm; Linjiang Night Market dinner</td>
+<td>Business casual</td>
+</tr>
+<tr>
+<td>Sat 19 Dec</td>
+<td>Taipei</td>
+<td>Dentscape.AI, 9:00-11:30 am</td>
+<td>Jiufen Old Street and lunch; Shifen Waterfall and sky lanterns; dinner stipend</td>
+<td>Business casual, then walking shoes</td>
+</tr>
+<tr>
+<td>Sun 20 Dec</td>
+<td>Taipei</td>
+<td>None</td>
+<td>National Palace Museum; group lunch; Xiaoyoukeng hike; Beitou walk or hot spring; hotpot dinner</td>
+<td>Casual layers, hiking shoes</td>
+</tr>
+<tr>
+<td>Mon 21 Dec</td>
+<td>Taipei → SFO</td>
+<td>Roche Taiwan, 9:00 am-12:00 pm; end-of-trip debrief and lunch, 12:00-2:00 pm</td>
+<td>Airport transfer 2:00 pm; flights from 5:00 pm</td>
+<td>Business casual</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hotels.</strong> Four- and five-star hotels booked by our travel provider, Real Asia, with breakfast every day. Hotel names and addresses: to be added once Real Asia confirms them.</p>
+<p><strong>What Real Asia covers.</strong> One coach bus in each city with bottled water, an English-speaking guide per city, entrance fees for planned sites, the Singapore to Taipei flight, the meals marked as group meals, and tips for drivers and guides. Not covered: international flights, visas, drinks beyond the basics and personal spending. Leaders carry a program debit card for emergencies.</p>
+<article class="sub" id="key-contacts-real-asia"><h3>Key contacts (Real Asia)</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Name</th>
+<th>Role</th>
+<th>Phone</th>
+<th>Email</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jade Pasigna</td>
+<td>Project Manager, Singapore</td>
+<td>+1 (720) 266-4666 x807</td>
+<td>sjpasigna@realasia.travel</td>
+</tr>
+<tr>
+<td>Renee Zhang</td>
+<td>Project Manager, Taiwan</td>
+<td>+1 (720) 266-4666 x820</td>
+<td>reneez@realasia.travel</td>
+</tr>
+<tr>
+<td>Joe Lucero</td>
+<td>Project Manager Supervisor</td>
+<td>+1 (720) 266-4666 x802</td>
+<td>jlucero@realasia.travel</td>
+</tr>
+<tr>
+<td>Nick Wang</td>
+<td>Founder and Client Manager</td>
+<td>+1 (720) 266-4666 x801</td>
+<td>nwang@realasia.travel</td>
+</tr>
+</tbody>
+</table></div>
+<p>Add the in-country guide numbers and the leader WhatsApp group once we have them.</p>
+</article></div></section><section class="band know" id="know"><div class="wrap"><h2>Know before you go</h2>
+<p>The two cities feel very different in December: Singapore is hot with daily storms, Taipei is cool and damp. Pack for both, and set up the apps below before you fly.</p>
+<article class="sub" id="weather-and-what-to-pack"><h3>Weather and what to pack</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th></th>
+<th>Singapore (13-16 Dec)</th>
+<th>Taipei (16-21 Dec)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temperature</td>
+<td>High about 30.5°C (87°F), low about 24°C (76°F)</td>
+<td>High about 19-21°C (66-70°F), low about 13-16°C (55-61°F)</td>
+</tr>
+<tr>
+<td>Rain</td>
+<td>Northeast monsoon: about 332 mm across 19 rain days in an average December, mostly afternoon thunderstorms</td>
+<td>Light drizzle and overcast skies; damp chill feels colder than the number</td>
+</tr>
+<tr>
+<td>Pack</td>
+<td>Light breathable business clothes, compact umbrella, a layer for strong air-conditioning</td>
+<td>Layers, light jacket, rain shell; extra warmth for Jiufen, Shifen and the Xiaoyoukeng hike, which are windier</td>
+</tr>
+<tr>
+<td>Health</td>
+<td>Mosquito repellent (dengue is endemic); tap water is safe</td>
+<td>Mosquito repellent; don't drink tap water unboiled</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources: <a target="_blank" rel="noopener" href="https://www.nea.gov.sg/media/news/advisories/index/thundery-showers-on-most-afternoons-in-the-first-fortnight-of-december-2025">Singapore NEA December normals</a>; <a target="_blank" rel="noopener" href="https://www.travelchinaguide.com/cityguides/taiwan/taipei-weather-in-december.htm">Taipei December averages</a>. Check the forecast the week before.</p>
+</article><article class="sub" id="entry-forms-both-free-both-online"><h3>Entry forms (both free, both online)</h3>
+<ul>
+<li><strong>Singapore Arrival Card (SGAC):</strong> submit within 3 days before arrival, counting the arrival day, on the <a target="_blank" rel="noopener" href="https://www.ica.gov.sg/enter-depart/arriving/overview/sg-arrival-card">ICA website</a> or the MyICA app. For our 13 Dec landing, the window opens 11 Dec. Ignore sites that charge a fee.</li>
+<li><strong>Taiwan Arrival Card (TWAC):</strong> submit online within 3 days before arrival at <a target="_blank" rel="noopener" href="https://www.immigration.gov.tw/5475/5478/141457/142068/404193/">twac.immigration.gov.tw</a>. For our 16 Dec arrival, do it 13-15 Dec, ideally the night before you leave Singapore.</li>
+<li><strong>Visas:</strong> US passport holders can visit both visa-free for short business or tourist trips. Anyone on another passport should check with Real Asia now.</li>
+</ul>
+</article><article class="sub" id="money-and-payment-apps"><h3>Money and payment apps</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th></th>
+<th>Singapore</th>
+<th>Taipei</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Currency</td>
+<td>Singapore dollar (SGD)</td>
+<td>New Taiwan dollar (TWD, NT$)</td>
+</tr>
+<tr>
+<td>Cards</td>
+<td>Contactless cards, Apple Pay and Google Pay work almost everywhere</td>
+<td>Cards work in hotels, malls and chains; cash still rules at night markets, Jiufen, Shifen and small shops</td>
+</tr>
+<tr>
+<td>Cash</td>
+<td>A small amount for hawker stalls</td>
+<td>Carry NT$2,000-3,000; 7-Eleven ATMs take US cards (fees apply)</td>
+</tr>
+<tr>
+<td>Metro</td>
+<td>Tap your own contactless card or phone at the gate (SimplyGo); foreign cards pay a small daily admin fee of about S$0.60</td>
+<td>Since 1 July 2026 you can <a target="_blank" rel="noopener" href="https://focustaiwan.tw/business/202606300020">tap a credit card or Apple Pay</a> at Taipei Metro gates; an EasyCard is still handy for buses, YouBike and convenience stores</td>
+</tr>
+<tr>
+<td>Tipping</td>
+<td>Not expected; most restaurant bills add a 10% service charge, shown as "++" on menus</td>
+<td>Not expected; restaurants often add a 10% service fee</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tip for iPhone users in Taipei: turn on Express Transit in Apple Wallet so you can tap through metro gates without unlocking.</p>
+</article><article class="sub" id="cabs-and-getting-around"><h3>Cabs and getting around</h3>
+<ul>
+<li><strong>Singapore:</strong> Grab is the main ride app; Gojek and TADA are good backups to compare prices; CDG Zig books metered taxis. <a target="_blank" rel="noopener" href="https://www.lonelyplanet.com/articles/getting-around-singapore">Uber does not operate in Singapore.</a></li>
+<li><strong>Taipei:</strong> Uber works well and is easiest in English. Taiwan Taxi (55688), LINE GO and Yoxi are local options with bigger fleets when it rains. Yellow taxis start at <a target="_blank" rel="noopener" href="https://www.taipeitourism.org/taipei-taxi-guide/">NT$85 for the first 1.25 km</a>, with no tipping. Save your hotel's address in Chinese on your phone.</li>
+<li><strong>Both:</strong> Google Maps handles metro and bus routes well in both cities.</li>
+</ul>
+</article><article class="sub" id="apps-to-download-before-you-fly"><h3>Apps to download before you fly</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>App</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MyICA</td>
+<td>Singapore Arrival Card</td>
+</tr>
+<tr>
+<td>Grab, Gojek or TADA</td>
+<td>Singapore rides and food delivery</td>
+</tr>
+<tr>
+<td>Uber, 55688 Taiwan Taxi</td>
+<td>Taipei rides</td>
+</tr>
+<tr>
+<td>LINE</td>
+<td>Taiwan's main messaging app; many hosts use it</td>
+</tr>
+<tr>
+<td>WhatsApp</td>
+<td>Group chat and Singapore contacts</td>
+</tr>
+<tr>
+<td>Google Translate</td>
+<td>Camera mode for Chinese menus and signs</td>
+</tr>
+<tr>
+<td>An eSIM app (Airalo, Holafly or your carrier's day pass)</td>
+<td>Mobile data in both countries</td>
+</tr>
+</tbody>
+</table></div>
+</article><article class="sub" id="stanford-vpn-just-in-case"><h3>Stanford VPN, just in case</h3>
+<p>You only need the <a target="_blank" rel="noopener" href="https://uit.stanford.edu/service/vpn">Stanford VPN</a> for services that require a Stanford network connection, such as departmental file servers or restricted library journals. Zoom, Google Drive, Slack and Microsoft 365 work without it, so try those first. <strong>Install and test it before you leave</strong>, while help desk support is easy to reach.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th></th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who can use it</td>
+<td>Students, faculty and staff with an active SUNet ID</td>
+</tr>
+<tr>
+<td>App</td>
+<td>Cisco Secure Client: <a target="_blank" rel="noopener" href="https://uit.stanford.edu/sites/default/files/installers/secureclient/mac/InstallSecureClient.pkg">Mac</a>, <a target="_blank" rel="noopener" href="https://uit.stanford.edu/sites/default/files/installers/secureclient/windows/InstallSecureClient.exe">Windows</a>, <a target="_blank" rel="noopener" href="https://apps.apple.com/us/app/cisco-secure-client/id1135064690">iPhone and iPad</a>, <a target="_blank" rel="noopener" href="https://uit.stanford.edu/service/vpn/android">Android setup</a></td>
+</tr>
+<tr>
+<td>Server address</td>
+<td>su-vpn.stanford.edu</td>
+</tr>
+<tr>
+<td>Login</td>
+<td>SUNet ID and password, then two-step authentication (Duo)</td>
+</tr>
+<tr>
+<td>Profiles</td>
+<td><strong>Stanford</strong> (split tunnel, recommended): only Stanford traffic goes through the VPN. <strong>Stanford-Full</strong>: all traffic goes through the VPN; use it for library journals or extra security on hotel and airport Wi-Fi</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Connect on a Mac</strong> (<a target="_blank" rel="noopener" href="https://uit.stanford.edu/service/vpn/mac_anyconnect">full guide</a>)</p>
+<ol>
+<li>Open Applications &gt; Cisco &gt; Cisco Secure Client.</li>
+<li>Enter <strong>su-vpn.stanford.edu</strong> and click Connect.</li>
+<li>Pick the group: Stanford (split) or Stanford-Full.</li>
+<li>Enter your SUNet ID and password, then click OK.</li>
+<li>Complete two-step authentication: type the number for your method (for example, Duo Push) and click Continue, or enter a passcode in the Answer field.</li>
+<li>A lock icon in the Dock means you're connected. To disconnect, click the icon and choose Disconnect.</li>
+</ol>
+<p><strong>Connect on iPhone or iPad</strong> (<a target="_blank" rel="noopener" href="https://uit.stanford.edu/service/vpn/ios">full guide</a>)</p>
+<ol>
+<li>Install Cisco Secure Client from the App Store.</li>
+<li>One-time setup: Connections &gt; Add VPN Connection. Description: Stanford VPN. Server address: su-vpn.stanford.edu. Tap Save, then Allow, and confirm with your passcode.</li>
+<li>To connect, toggle AnyConnect VPN on, log in with your SUNet ID and password, and approve the Duo push.</li>
+<li>To disconnect, toggle it off.</li>
+</ol>
+<p><strong>Windows:</strong> install from the link above; a "Windows protected your PC" prompt is expected, so choose More info, then Run anyway. Then follow the <a target="_blank" rel="noopener" href="https://uit.stanford.edu/service/vpn/win_anyconnect">Windows guide</a>.</p>
+<p><strong>Travel tips</strong></p>
+<ul>
+<li>Duo Push needs mobile data or Wi-Fi on your phone. Before you fly, set up a backup method such as Duo passcodes or a printed list.</li>
+<li>On a new Mac install, approve the system extension in Security &amp; Privacy within 30 minutes of the alert, or the app won't work.</li>
+<li>Stanford posted a notice about upcoming VPN upgrades in October 2026. Check the VPN page the week before the trip in case the steps change.</li>
+</ul>
+</article><article class="sub" id="plugs-and-power"><h3>Plugs and power</h3>
+<ul>
+<li><strong>Singapore:</strong> Type G (UK-style three square pins), 230V. US travellers need an adapter.</li>
+<li><strong>Taiwan:</strong> Types A and B, 110V, the same as the US. No adapter needed.</li>
+</ul>
+</article><article class="sub" id="rules-to-take-seriously"><h3>Rules to take seriously</h3>
+<ul>
+<li><strong>No vapes in Singapore.</strong> Vaping is illegal, and since 1 May 2026 users face <a target="_blank" rel="noopener" href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/03/07/singapore-passes-new-anti-vaping-law-with-heavier-penalties-effective-from-may-1">fines of up to S$10,000</a>. Foreigners caught with drug-laced vapes can be <a target="_blank" rel="noopener" href="https://www.gov.sg/stopvaping-penalties/">deported and banned from re-entering</a>. Do not pack one, even in checked bags. Taiwan also bans e-cigarettes.</li>
+<li><strong>Singapore basics:</strong> zero tolerance for drugs; fines for littering, jaywalking and eating or drinking on the MRT; chewing gum cannot be brought in to sell.</li>
+<li><strong>Taiwan basics:</strong> don't give knives or scissors as gifts, which signal cutting ties.</li>
+</ul>
+</article><article class="sub" id="emergency-numbers"><h3>Emergency numbers</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th></th>
+<th>Singapore</th>
+<th>Taiwan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Police</td>
+<td>999</td>
+<td>110</td>
+</tr>
+<tr>
+<td>Ambulance and fire</td>
+<td>995</td>
+<td>119</td>
+</tr>
+<tr>
+<td>US help</td>
+<td>US Embassy, 27 Napier Road, +65 6476-9100</td>
+<td>American Institute in Taiwan (the US has no embassy in Taiwan); from abroad, +1 202-501-4444</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources: <a target="_blank" rel="noopener" href="https://www.cia.gov/the-world-factbook/about/archives/2022/countries/singapore/travel-facts">CIA World Factbook, Singapore</a>; <a target="_blank" rel="noopener" href="https://www.cia.gov/the-world-factbook/about/archives/2023/countries/taiwan/travel-facts">CIA World Factbook, Taiwan</a>.</p>
+</article></div></section><section class="band how" id="how"><div class="wrap"><h2>How to use this book</h2>
+<p>Every visit maps back to one central question: <strong>is there a right way for governments and private companies to divide responsibility for driving healthcare innovation?</strong> Each host section gives you what the organization does, where it sits on the government vs. private spectrum, and 3-4 questions to push on.</p>
+<p>We test the question through four lenses. Tag your notes with them so the debriefs line up.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Lens</th>
+<th>What we are listening for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Innovation</td>
+<td>Who sets the agenda, who takes the R&amp;D risk, and how a new product gets from lab or startup into routine care</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>Who pays (single payer, Medisave, insurers, VCs), how reimbursement decisions are made, and who captures the upside</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Who owns patient data, who can access it and on what terms, and how privacy and public trust are protected</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>How AI tools are validated, regulated and paid for, and whether government or industry leads deployment</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The two models in one line each.</strong> Taiwan's government owns the infrastructure: a single-payer NHI covering 99.9% of residents and the NHI MediCloud dataset, and it invites private firms in as partners. Singapore's government builds R&amp;D infrastructure and guardrails (Biopolis, A*STAR, the HSA AI sandbox), then lets private hospitals, insurers, pharma and VCs carry much of the system. Both societies are super-aged or nearly so, which is why the question is urgent.</p>
+<figure class="wide"><img src="img/models.webp" alt="Singapore versus Taiwan on innovation, finance, data and AI" loading="lazy"></figure>
+
+<article class="sub" id="dress-code"><h3>Dress code</h3>
+<p>Business casual everywhere except the President + Premier meeting and the National Health Insurance Administration, which are business formal (suit or equivalent). Both fall on Thursday afternoon with no hotel stop between, so plan to wear business formal for the whole of Thursday, Google Health included.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Day</th>
+<th>Time</th>
+<th>Visit</th>
+<th>Dress code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mon 14 Dec</td>
+<td>9:00 am-12:30 pm</td>
+<td>NUS Medicine + Business School mixer</td>
+<td>Business casual</td>
+</tr>
+<tr>
+<td>Mon 14 Dec</td>
+<td>3:00-5:00 pm</td>
+<td>Synapxe + Ministry of Health</td>
+<td>Business casual</td>
+</tr>
+<tr>
+<td>Tue 15 Dec</td>
+<td>9:30 am-12:00 pm</td>
+<td>Raffles Hospital (Raffles Medical Group)</td>
+<td>Business casual</td>
+</tr>
+<tr>
+<td>Tue 15 Dec</td>
+<td>1:00-2:30 pm</td>
+<td>Bot MD</td>
+<td>Business casual</td>
+</tr>
+<tr>
+<td>Tue 15 Dec</td>
+<td>3:00-4:00 pm</td>
+<td>SingHealth</td>
+<td>Business casual</td>
+</tr>
+<tr>
+<td>Tue 15 Dec</td>
+<td>6:30-8:00 pm</td>
+<td>Fireside Panel, Marina Bay Financial Centre</td>
+<td>Business casual</td>
+</tr>
+<tr>
+<td>Thu 17 Dec</td>
+<td>10:00-11:30 am</td>
+<td>Google Health</td>
+<td><strong>Business formal</strong> (rest of day is formal)</td>
+</tr>
+<tr>
+<td>Thu 17 Dec</td>
+<td>12:30-2:00 pm</td>
+<td>Meeting with the President + Premier</td>
+<td><strong>Business formal</strong></td>
+</tr>
+<tr>
+<td>Thu 17 Dec</td>
+<td>2:00-3:45 pm</td>
+<td>National Health Insurance Administration</td>
+<td><strong>Business formal</strong></td>
+</tr>
+<tr>
+<td>Fri 18 Dec</td>
+<td>9:00-11:45 am</td>
+<td>Taipei Medical University Hospital (TMUH)</td>
+<td>Business casual</td>
+</tr>
+<tr>
+<td>Fri 18 Dec</td>
+<td>2:45-5:15 pm</td>
+<td>Healthcare VC + Founders Panel (SparkLabs Taiwan, aetherAI, FaceHeart, Health2Sync)</td>
+<td>Business casual</td>
+</tr>
+<tr>
+<td>Sat 19 Dec</td>
+<td>9:00-11:30 am</td>
+<td>Dentscape.AI</td>
+<td>Business casual</td>
+</tr>
+<tr>
+<td>Mon 21 Dec</td>
+<td>9:00 am-12:00 pm</td>
+<td>Roche Taiwan</td>
+<td>Business casual</td>
+</tr>
+</tbody>
+</table></div>
+<p>For hospital visits, wear closed-toe shoes and skip strong fragrance.</p>
+</article></div></section><section class="band singapore" id="singapore"><div class="wrap"><h2>Singapore visits</h2>
+<figure class="banner"><img src="img/sg.webp" alt="Singapore, 13 to 16 December" loading="lazy"></figure>
+
+<p>Singapore's pattern to test: government builds the rails (data, IT, regulation, R&amp;D money) and private and public operators compete on top of them. Watch for where that line blurs, because Singapore's public agencies also build their own products.</p>
+<article class="card host" id="nus-medicine-business-school-mixer"><h3>NUS Medicine + Business School mixer</h3>
+<p><strong>Mon 14 Dec, 9:00 am-12:30 pm · Business casual · Student mixer with the NUS Yong Loo Lin School of Medicine and NUS Business School</strong></p>
+<p>The National University of Singapore (NUS) is Singapore's flagship public university. Its Yong Loo Lin School of Medicine is the academic partner of the National University Health System (NUHS), one of Singapore's three public healthcare clusters, so its students train inside the public system. NUS Business School students bring the operator and investor view. The format is a peer mixer, not a host presentation.</p>
+<p><strong>Why it matters for us:</strong> Our counterparts are the future doctors and managers who will run whichever model wins. Use the mixer to test our hypotheses before the Synapxe + MOH meeting that afternoon. Mix the groups so each table has medicine, business and Stanford students.</p>
+<p><strong>Focus questions</strong></p>
+<ol>
+<li><em>Innovation:</em> If you launched a healthtech startup in Singapore, would you build with a public cluster, a private group like Raffles, or go regional first?</li>
+<li><em>Finance:</em> Medisave makes individuals pay a share of their own care. Does that feel fair to your generation, and does it change how people use healthcare?</li>
+<li><em>Data:</em> Would you be comfortable with your health records shared with private insurers or companies under the new Health Information Act?</li>
+<li><em>AI (for medical students):</em> Which AI tools are you already using in training or on the wards, and who decided you could use them?</li>
+</ol>
+</article><article class="card host" id="synapxe-ministry-of-health-moh"><h3>Synapxe + Ministry of Health (MOH)</h3>
+<p><strong>Mon 14 Dec, 3:00-5:00 pm · Business casual · Government agency + ministry</strong></p>
+<p>MOH sets policy, financing and regulation. Its flagship reform is <a target="_blank" rel="noopener" href="https://www.moh.gov.sg/newsroom/speech-by-mr-ong-ye-kung--minister-for-health-and-coordinating-minister-for-social-policies--at-precision-health-partnerships-in-singapore--1-october-2026/">Healthier SG</a>, which enrols residents with one regular family doctor; close to 60% of eligible residents aged 40+ have signed up. From 2027 an AI tool called ACE-AI will flag patients at higher risk of diabetes and high cholesterol in both polyclinics and private GP clinics.</p>
+<p>Synapxe (formerly IHiS, founded 2008) is the national HealthTech agency. It runs the public system's IT, the HealthHub app and the National Electronic Health Record (NEHR), and builds its own AI: the Tandem GenAI platform and <a target="_blank" rel="noopener" href="https://www.synapxe.sg/news/artificial-intelligence/ai-agents-healthcare-professionals">12,000 AI agents</a> for healthcare workers. It also runs HealthX, a sandbox that brings startups into public hospitals.</p>
+<p>The big data change: the <a target="_blank" rel="noopener" href="https://www.synapxe.sg/news/national-programmes/health-information-bill">Health Information Act</a>, passed 12 Jan 2026, will require every licensed provider, private ones included, to contribute key patient data to the NEHR from early 2027. Sharing with insurers needs patient consent. In September 2026 a <a target="_blank" rel="noopener" href="https://www.moh.gov.sg/newsroom/ensuring-value-for-money-and-service-performance-of-synapxe-s-critical-national-health-it-systems/">parliamentary question</a> asked how MOH checks Synapxe's value for money and concentration risk as the sole national agency.</p>
+<p><strong>Why it matters for us:</strong> This is the government side of Singapore's model, and it is more hands-on than the "build rails, step back" story suggests.</p>
+<p><strong>Focus questions</strong></p>
+<ol>
+<li><em>Data:</em> The Health Information Act forces private providers onto the NEHR. What do private hospitals get in return, and can private firms ever use NEHR data for product development?</li>
+<li><em>Innovation:</em> When does Synapxe build a tool itself (Tandem, AI agents) versus buy from a startup, and how do you avoid crowding out the private market?</li>
+<li><em>Finance:</em> How is Healthier SG paying private GPs for prevention, and what evidence will decide whether that money keeps flowing?</li>
+<li><em>AI:</em> For ACE-AI, who is liable if the model misses a high-risk patient in a private clinic: the GP, MOH or the vendor?</li>
+</ol>
+</article><article class="card host" id="raffles-hospital-raffles-medical-group"><h3>Raffles Hospital (Raffles Medical Group)</h3>
+<p><strong>Tue 15 Dec, 9:30 am-12:00 pm · Business casual · Private, listed</strong></p>
+<p>Raffles Medical Group, founded 1976, is <a target="_blank" rel="noopener" href="https://www.rafflesmedicalgroup.com/wp-content/uploads/2026/02/RafflesMedicalGroup_Media_Release_FY2025_Result_Announcement_23Feb2026.pdf">Singapore's largest integrated private healthcare provider</a>, with clinics, Raffles Hospital and its own insurer, Raffles Health Insurance. FY2025 revenue was S$765.3M and profit after tax and minority interests rose 13.4% to S$70.6M; hospital services alone brought in S$357.8M. It is expanding in China and plans to use more AI for clinical and operational efficiency.</p>
+<p>A live policy issue: MOH raised the minimum co-payment cap on private insurance riders to S$6,000 to curb rising premiums and private costs, and Raffles is launching a new rider in response.</p>
+<p><strong>Why it matters for us:</strong> Raffles is the payer-provider model inside a mixed system, and it shows how private players react when government changes the financing rules.</p>
+<p><strong>Focus questions</strong></p>
+<ol>
+<li><em>Finance:</em> Owning both the hospital and the insurer, how does Raffles price risk differently from a stand-alone hospital, and how did the S$6,000 co-payment change hit you?</li>
+<li><em>Data:</em> What does joining the NEHR under the Health Information Act cost you, and what do you gain from seeing public-sector records?</li>
+<li><em>Innovation:</em> Does a private hospital in Singapore adopt new technology faster than the public clusters, and where does government help or slow you?</li>
+<li><em>AI:</em> Which AI tools are you deploying first, and do you build, buy from startups, or use Synapxe's public platforms?</li>
+</ol>
+</article><article class="card host" id="bot-md"><h3>Bot MD</h3>
+<p><strong>Tue 15 Dec, 1:00-2:30 pm · Business casual · Private startup</strong></p>
+<p>Bot MD was <a target="_blank" rel="noopener" href="https://yespress.io/bot-md">founded in 2018</a> by Dorothea Koh (CEO) and Yan Chuan Sim (CTO) and went through Y Combinator in 2020. It began as an AI clinical assistant that answers doctors' questions using a hospital's own protocols, formularies and rosters. Public hospitals adopted it, including Changi General Hospital and <a target="_blank" rel="noopener" href="https://botmd.io/en/news/ttsh">Tan Tock Seng Hospital</a> (1,000 doctors and nurses). Today it sells AI agents that automate patient conversations, appointments and follow-ups for hospitals and clinics.</p>
+<p><strong>Why it matters for us:</strong> Bot MD is a private startup selling into public hospitals while the national agency, Synapxe, builds competing AI tools in-house.</p>
+<p><strong>Focus questions</strong></p>
+<ol>
+<li><em>Innovation:</em> How has Synapxe building its own AI agents and GenAI platforms changed your market in Singapore?</li>
+<li><em>Finance:</em> Who signs the cheque in a public cluster, and how long does procurement take compared with private clinics or other countries?</li>
+<li><em>Data:</em> Hospitals train your assistant on their own content. Who owns that tuned model, and can you reuse what you learn across customers?</li>
+<li><em>AI:</em> What evidence did public hospitals ask for before rollout, and is there a clear regulatory path for patient-facing agents?</li>
+</ol>
+</article><article class="card host" id="singhealth"><h3>SingHealth</h3>
+<p><strong>Tue 15 Dec, 3:00-4:00 pm · Business casual · Public healthcare cluster</strong></p>
+<p>SingHealth is Singapore's largest public healthcare cluster, including Singapore General Hospital, national specialty centres and polyclinics, with Duke-NUS as its academic partner. Its ambient AI scribe Note Buddy, built with Microsoft and Synapxe, <a target="_blank" rel="noopener" href="https://completeaitraining.com/news/singhealth-redesigns-patient-workflows-to-scale-ai-across/">saves doctors about 15% of documentation time</a>. In January 2026 the estate of Khoo Teck Puat gave it a <a target="_blank" rel="noopener" href="https://www.healthcareitnews.com/news/asia/singhealth-double-down-pop-health-analytics-ai-digital-pathology">S$135M donation</a>, its largest ever, for AI in pathology and a Healthy Longevity Panel dataset. It has a SingHealth AI Office that handles commercial engagement and AI governance.</p>
+<p><strong>Why it matters for us:</strong> A public provider that co-develops with Big Tech, takes philanthropic capital and commercialises its own tools. It is a fourth funding model beyond government, insurers and VCs.</p>
+<p><strong>Focus questions</strong></p>
+<ol>
+<li><em>Innovation:</em> When SingHealth builds a tool like Note Buddy with Microsoft, who can sell it outside Singapore, and who gets the revenue?</li>
+<li><em>Finance:</em> How do philanthropy, government budgets and industry partnerships each shape which projects get funded?</li>
+<li><em>Data:</em> Who can access the Healthy Longevity Panel, and on what terms for private companies?</li>
+<li><em>AI:</em> How does the AI Office decide a tool is safe to scale beyond a pilot, and what share of pilots make it?</li>
+</ol>
+</article><article class="card host" id="fireside-panel-marina-bay-financial-cent"><h3>Fireside Panel, Marina Bay Financial Centre</h3>
+<p><strong>Tue 15 Dec, 6:30-8:00 pm · Business casual · Host: Colin Lim, Chief Information Officer and Chief Data Officer, Ministry of Health (MOH), Singapore</strong></p>
+<p>Colin Lim is the <a target="_blank" rel="noopener" href="https://knowledge.csc.gov.sg/digital-issue-12/designing-for-data-a-healthcare-perspective/">Chief Information Officer and Chief Data Officer of Singapore's Ministry of Health</a> and Group Director of its Infocomm, Technology and Data Group. He leads MOH's health IT and data strategy. He has said the Health Information Act gives MOH the legal backing to extend its data reach beyond the acute public healthcare system. He has also helped arrange our Singapore introductions.</p>
+<p><strong>Why it matters for us:</strong> This is the evening debrief with the person who designs Singapore's health data rails. Bring what we heard at Synapxe, Raffles, Bot MD and SingHealth and test it with him.</p>
+<p><strong>Focus questions</strong></p>
+<ol>
+<li><em>Data:</em> The Health Information Act brings private providers onto the NEHR. What is the next data gap you want to close, and will secondary use for research or AI ever be allowed?</li>
+<li><em>Innovation:</em> How do MOH and Synapxe decide what to build in-house versus buy from companies like Bot MD?</li>
+<li><em>AI:</em> For national tools like ACE-AI, who should own the model and carry liability: MOH, the clinic or the vendor?</li>
+<li><em>Finance:</em> How do you measure the return on national health IT spending, and how should a single national agency be benchmarked?</li>
+</ol>
+</article></div></section><section class="band taiwan" id="taiwan"><div class="wrap"><h2>Taiwan visits</h2>
+<figure class="banner"><img src="img/tw.webp" alt="Taipei, 16 to 21 December" loading="lazy"></figure>
+
+<p>Taiwan's pattern to test: the state owns the payer and the data, so private companies win by plugging into the National Health Insurance (NHI) rather than going around it. Watch how often reimbursement, not product quality, decides who scales.</p>
+<article class="card host" id="google-health-diabetes-prevention-progra"><h3>Google Health: diabetes prevention program</h3>
+<p><strong>Thu 17 Dec, 10:00-11:30 am · Business formal (whole day) · Private Big Tech partner to government</strong></p>
+<p>In June 2025 the NHIA and Google announced a <a target="_blank" rel="noopener" href="https://www.nhi.gov.tw/en/cp-15274-e2281-8-2.html">five-year collaboration</a> to bring AI into chronic disease management, starting with diabetes. Google Cloud's Gemini tools analyse two decades of NHI claims, tests and insurance data to sort about <a target="_blank" rel="noopener" href="https://blog.google/around-the-globe/google-asia/type-2-diabetes-taiwan/">1.3 million people with type 2 diabetes</a> by risk of complications, with a goal of reaching 2 million by 2026. The first model, AI-on-DM, is owned by the NHIA. Results flow into the government's Family Physician Program 2.0 and into a Gemini-powered assistant in the My Health Bank app.</p>
+<p>The prevention push went further in March 2026: the NHIA, Google and <a target="_blank" rel="noopener" href="https://www.nhi.gov.tw/en/cp-19748-976e7-8-2.html">Taipei Medical University</a> piloted diabetes risk assessment and AI health education in 40 clinics. Taiwan has about 3.2 million people with diabetes and 8.5 million with at least one of the "three highs". The NHIA plans to reuse the framework for hypertension and high cholesterol. Google is also opening a <a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/technology/health/google-for-health-summit-singapore/">Google Research hub in Singapore</a>, so ask how the two partnerships differ.</p>
+<p><strong>Why it matters for us:</strong> This is the purest test of Taiwan's model. Government keeps the data and the model; a private giant supplies the AI and cloud.</p>
+<p><strong>Focus questions</strong></p>
+<ol>
+<li><em>Data:</em> Does any NHI data leave government control, and can Google use what it learns here to improve products sold elsewhere?</li>
+<li><em>Finance:</em> Who pays for the compute and the program, and what is Google's business case if it does not own the model or the data?</li>
+<li><em>AI:</em> How is success measured for prevention: fewer complications, lower NHI spend, or people moved out of high-risk groups? What has the pilot shown so far?</li>
+<li><em>Innovation:</em> How does working inside Taiwan's single payer compare with Google's new set-up in Singapore?</li>
+</ol>
+</article><article class="card host" id="meeting-with-the-president-premier"><h3>Meeting with the President + Premier</h3>
+<p><strong>Thu 17 Dec, 12:30-2:00 pm (with lunch) · Business formal · Head of state and head of the Executive Yuan</strong></p>
+<p>President Lai Ching-te, a physician, made "Healthy Taiwan" a signature policy and personally chairs the Healthy Taiwan Promotion Committee. Premier Cho Jung-tai runs the Cabinet that funds it. The five-year Healthy Taiwan Cultivation Plan puts <a target="_blank" rel="noopener" href="https://focustaiwan.tw/society/202601110009">NT$48.9B (about US$1.5B) into 2025-2029</a> for workforce, hospitals and smart healthcare; by January 2026 it had approved NT$2.94B for 197 smart-healthcare projects. Taiwan became a super-aged society in 2025, with 20.06% of people 65+, and the Premier has announced <a target="_blank" rel="noopener" href="https://news.immigration.gov.tw/NewsSection/Detail/b4f7b775-ddaf-4168-9f85-75bfe798b24b?lang=EN">Long-term Care 3.0</a>. The President also pitches biomedicine as a trillion-NT-dollar industry and a pillar of national resilience.</p>
+<p><strong>Why it matters for us:</strong> Rare access to the people who set the direction. Keep questions high level and strategic; this is not the place for operational detail.</p>
+<p><strong>Focus questions</strong></p>
+<ol>
+<li><em>Innovation:</em> Healthy Taiwan is both a health policy and an industrial policy. When those two goals conflict, for example buying the best foreign tool versus backing a domestic one, which wins?</li>
+<li><em>Finance:</em> How will Taiwan keep the NHI sustainable as the population ages while still paying for new drugs and AI?</li>
+<li><em>Data:</em> Taiwan's NHI database is a national asset. How do you decide which partners, foreign or domestic, get to build on it?</li>
+<li><em>AI:</em> What would make Taiwan's model for public AI in healthcare exportable to other countries?</li>
+</ol>
+<p>Protocol: arrive early, expect security screening, and follow the leads on who speaks. Bring the gift prepared for this visit.</p>
+</article><article class="card host" id="national-health-insurance-administration"><h3>National Health Insurance Administration (NHIA)</h3>
+<p><strong>Thu 17 Dec, 2:00-3:45 pm · Business formal · Government single payer</strong></p>
+<p>The NHIA runs Taiwan's single-payer system, created in 1995 and covering 99.9% of residents. It holds three decades of claims data and runs NHI MediCloud, which lets any provider see a patient's medication and test history; <a target="_blank" rel="noopener" href="https://www.nhi.gov.tw/en/cp-17913-7e4c2-8-2.html">MediCloud 2.0</a> launched in December 2024. It plans to use AI in expert reviews to speed up and target reimbursement decisions. Director-General Liang-Yu Chen leads it.</p>
+<p>On the AI side, the Ministry of Health and Welfare runs three national AI centres. One, the <a target="_blank" rel="noopener" href="https://aicenter.mohw.gov.tw/AC/np-7295-208.html">Center for Clinical AI Impact Evaluation</a>, runs multi-centre randomised trials because, in its own words, regulatory approval has not shown enough clinical and cost-effectiveness to justify NHI payment.</p>
+<p><strong>Why it matters for us:</strong> The NHIA is the gatekeeper. For most private health companies in Taiwan, an NHI reimbursement code is the business model.</p>
+<p><strong>Focus questions</strong></p>
+<ol>
+<li><em>Finance:</em> What evidence does an AI tool or digital therapeutic need to get an NHI payment code, and how long does it take?</li>
+<li><em>Data:</em> Under what rules can researchers and companies access NHI data, and has demand from AI firms changed those rules?</li>
+<li><em>AI:</em> Where is the NHIA using AI on its own operations, such as claims review and fraud, and where does it buy from vendors?</li>
+<li><em>Innovation:</em> Does a single payer slow adoption, because one "no" closes the whole market, or speed it, because one "yes" opens it to 23 million people?</li>
+</ol>
+</article><article class="card host" id="taipei-medical-university-hospital-tmuh"><h3>Taipei Medical University Hospital (TMUH)</h3>
+<p><strong>Fri 18 Dec, 9:00-11:45 am · Business casual (closed-toe shoes) · Private university hospital that also runs public hospitals</strong></p>
+<p>TMUH is the flagship hospital of Taipei Medical University (TMU), a private university. TMU also operates two government-owned hospitals, Taipei Municipal Wanfang and Shuang Ho, which makes it a public-private case in itself. TMUH was the <a target="_blank" rel="noopener" href="https://www.medtechspectrum.com/news/3/23987/taipei-medical-university-hospital-becomes-taiwans-first-to-achieve-amam-stage-7-certification.html">first hospital in Taiwan to reach HIMSS AMAM Stage 7</a> for analytics maturity. Its TAIP-X platform pulls smart-ward, telemedicine and digital pathology data into one system. All three TMU hospitals made <a target="_blank" rel="noopener" href="https://oge.tmu.edu.tw/three-tmu-hospitals-ranked-among-newsweeks-worlds-best-smart-hospitals-2026/">Newsweek's World's Best Smart Hospitals 2026</a>. A TMU team also built the NHIA's diabetes risk model that sits under the Google program.</p>
+<p><strong>Why it matters for us:</strong> TMUH connects to the day before. It built the government's diabetes model and works alongside Google, so we can hear the hospital's side of the same partnership.</p>
+<p><strong>Focus questions</strong></p>
+<ol>
+<li><em>Innovation:</em> TMU runs private and government-owned hospitals. Does ownership change how fast each can adopt new technology?</li>
+<li><em>Finance:</em> Who paid for TAIP-X, and how does a hospital earn back its AI investment when the NHI pays fixed fees?</li>
+<li><em>Data:</em> When TMU builds a model like the diabetes risk tool for the NHIA, who owns it, and can TMU commercialise it?</li>
+<li><em>AI:</em> Which AI tools at TMUH have moved from pilot to daily use, and what convinced clinicians to trust them?</li>
+</ol>
+</article><article class="card host" id="healthcare-vc-founders-panel"><h3>Healthcare VC + Founders Panel</h3>
+<p><strong>Fri 18 Dec, 2:45-5:15 pm · Business casual · Private investors and startups</strong></p>
+<p><strong>SparkLabs Taiwan</strong> is an accelerator and venture fund co-founded by managing partner <a target="_blank" rel="noopener" href="https://onegiantleap.com/node/4664">Edgar Chiu</a>, our contact. It invests in digital, deep-tech and AI startups and runs Taiwan's largest demo day. In December 2025 it co-hosted a <a target="_blank" rel="noopener" href="https://money.udn.com/money/story/5607/9212404">smart-healthcare salon with the Taiwan Stock Exchange</a> on scaling medical AI and listing through the Taiwan Innovation Board.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Company</th>
+<th>What it does</th>
+<th>Stage and signal</th>
+<th>Business model angle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://tissuepathology.com/2026/08/14/global-leader-in-digital-pathology-ai-healthcare-aetherai-7803-officially-lists-on-the-taiwan-innovation-board/">aetherAI</a></td>
+<td>AI digital pathology (slide management, bone marrow, colonoscopy and lung nodule AI)</td>
+<td>Founded 2015; listed on Taiwan Innovation Board (7803) in 2026; FDA and EU IVDR certified</td>
+<td>CEO Joe Yeh says there is <a target="_blank" rel="noopener" href="https://pharmaboardroom.com/interviews/joe-yeh-founder-ceo-aetherai/">no clinical reimbursement</a>, so it sells through hospital research partnerships</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://bioasiataiwan.com/en/teacher/detail/1732">FaceHeart</a></td>
+<td>Camera-based contactless vital signs software</td>
+<td>Two US FDA 510(k) clearances (heart rate, respiratory rate); Japan's TISI invested Nov 2026</td>
+<td>Licenses an SDK to device makers and health systems; US clearance came before Taiwan's</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://www.digitimes.com/news/a20251119PD200.html">Health2Sync</a></td>
+<td>Diabetes management app and clinician platform</td>
+<td>Founded 2013; on Taiwan's Emerging Stock Board, backed by Wistron and Pegatron</td>
+<td>H1 2025 revenue: 40% pharma partnerships, 35% NHI projects; seeking NHI payment for a digital therapy with Sanofi</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it matters for us:</strong> Three startups, three ways around a single payer: research budgets (aetherAI), foreign regulators first (FaceHeart), and pharma money plus NHI projects (Health2Sync).</p>
+<p><strong>Focus questions</strong></p>
+<ol>
+<li><em>Finance:</em> Is Taiwan a market or a test bed? How many of your portfolio companies make most of their revenue outside Taiwan?</li>
+<li><em>Innovation:</em> Did government grants, NHI projects or hospital partnerships matter most in your first three years?</li>
+<li><em>Data:</em> How hard is it for a startup to get NHI or hospital data compared with what Google gets?</li>
+<li><em>AI:</em> What exit paths are realistic: the Taiwan Innovation Board, a foreign acquirer, or a US listing?</li>
+</ol>
+</article><article class="card host" id="dentscape-ai"><h3>Dentscape.AI</h3>
+<p><strong>Sat 19 Dec, 9:00-11:30 am · Business casual · Private startup</strong></p>
+<p>Dentscape (formerly Preteeth AI), founded in 2021, makes AI dental CAD software that designs crowns, bridges and splints from 3D intraoral scans. It claims it can <a target="_blank" rel="noopener" href="https://english.ids-cologne.de/product/448367">generate 100 crowns in 10 minutes</a> and cut lab design time by up to 90%. Bill Chou, our contact, is listed as CEO; it has been through Taiwan's AppWorks and 500 Global accelerators and markets from San Francisco as well as Taipei.</p>
+<p><strong>Why it matters for us:</strong> Dentistry sits partly outside NHI coverage, so this is a case of private innovation that does not need a government payer. Compare its speed with the NHI-dependent startups.</p>
+<p><strong>Focus questions</strong></p>
+<ol>
+<li><em>Finance:</em> Your customers are dental labs, not the NHI. Does being outside the single payer make it easier to grow?</li>
+<li><em>Innovation:</em> Why build in Taiwan but sell globally, and which market regulates you most?</li>
+<li><em>Data:</em> Where does your training data come from, and who owns the scans that labs upload?</li>
+<li><em>AI:</em> As design gets automated, what happens to dental technicians, and does government play any role in that transition?</li>
+</ol>
+</article><article class="card host" id="roche-taiwan"><h3>Roche Taiwan</h3>
+<p><strong>Mon 21 Dec, 9:00 am-12:00 pm · Business casual · Multinational pharma and diagnostics</strong></p>
+<p>Roche, founded in 1896 and based in Basel, has operated in <a target="_blank" rel="noopener" href="https://topics.amcham.com.tw/2025/11/roche-taiwan-driving-innovation-and-partnership-for-sustainable-health-development/">Taiwan since 1967</a>. Its Taiwan focus areas are oncology, ophthalmology, immunology and rare diseases. Diana Liu is general manager of Roche Taiwan.</p>
+<p><strong>Clinical research.</strong> Roche says it puts more than NT$100M (about US$3M) a year into Taiwan's clinical research. As of May 2026 it was running <a target="_blank" rel="noopener" href="https://topics.amcham.com.tw/2026/06/partnering-for-sustainable-healthcare-roche-stands-with-taiwan-to-build-an-innovation-friendly-biomedical-ecosystem/">more than 80 trials</a> for new drugs, and over 2,000 Taiwanese patients had gained early access to treatments through them.</p>
+<p><strong>Precision medicine and data.</strong> Roche reports about 2,000 comprehensive genomic profiling tests in Taiwan. It was one of five international drug makers backing a <a target="_blank" rel="noopener" href="https://health.tvbs.com.tw/cancer/346879">National Health Research Institutes cancer precision medicine program</a> with 17 hospitals, TMUH among them. That real-world data helped bring next-generation sequencing (NGS) into <a target="_blank" rel="noopener" href="https://www.geneonline.com/taiwan-breakthrough-next-generation-sequencingngs-now-covered-in-health-insurance-nhi-benefitting-20000-cancer-patients-annually/">NHI coverage on 1 May 2024</a> for 19 cancer types. The NHI pays a fixed amount and patients can top up for a broader test.</p>
+<p><strong>Rare disease hub.</strong> In May 2026 Roche and Medical Excellence Taiwan signed a letter of intent, witnessed by the Ministry of Health and Welfare, to create an <a target="_blank" rel="noopener" href="https://www.taipeitimes.com/News/taiwan/archives/2026/05/13/2003857247">Asia Pacific Hub for Rare Disease Innovation and Treatment</a> with National Taiwan University Hospital and Chang Gung Memorial Hospital. It aims to bring gene therapies for conditions such as spinal muscular atrophy and Duchenne muscular dystrophy, and to extend care into Southeast Asia under the New Southbound Policy. Over three years Roche and local partners ran more than 60 rare-disease trials and treated over 700 patients.</p>
+<p><strong>Policy stance.</strong> Roche wants the NHI to spend a bigger share of its drug budget on innovative medicines. It points to on-patent drugs taking about 50% of drug budgets in Germany and Canada, and single-source drugs about 60% in Japan and Australia, and asks Taiwan to set "sustainable innovation indicators". It praises the Cancer Drug Fund, which received <a target="_blank" rel="noopener" href="https://www.nhi.gov.tw/en/cp-18977-2481b-8-2.html">NT$5B in 2025 with another NT$5B planned for 2026</a>. Note: Roche's own figures come from sponsored AmCham articles.</p>
+<p><strong>Why it matters for us:</strong> Roche is the multinational the single payer both needs and squeezes. It brings trials, data and new drugs, and it lobbies the NHI to pay more for them. Its NGS story is the clearest example on the trip of private data changing public reimbursement policy.</p>
+<p><strong>Focus questions</strong></p>
+<ol>
+<li><em>Finance:</em> How does NHI pricing decide which new drugs Roche launches in Taiwan, and how fast? Has the Cancer Drug Fund changed that?</li>
+<li><em>Data:</em> Roche's real-world data helped win NGS coverage. Who owns that evidence, and should a company's data be shaping public reimbursement decisions?</li>
+<li><em>Innovation:</em> What would "sustainable innovation indicators" look like in practice, and who should set them: the NHIA or industry?</li>
+<li><em>AI:</em> Roche sits at Biopolis in Singapore too. What makes Taiwan, with its NHI data, a better or worse place to run trials and AI work?</li>
+</ol>
+</article></div></section><section class="band see" id="see"><div class="wrap"><h2>Things to see near where we'll be</h2>
+<p>Our free windows are short, so these are grouped by the neighbourhood each visit puts us in. Anything already on the group itinerary is marked.</p>
+<article class="sub" id="singapore"><h3>Singapore</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Area (our visit)</th>
+<th>Nearby</th>
+<th>Why go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marina Bay (Fireside Panel at MBFC, dinner at RISE)</td>
+<td>Gardens by the Bay Supertrees (on itinerary), Merlion Park, Helix Bridge, Marina Bay Sands SkyPark, free light-and-water show on the Event Plaza</td>
+<td>The skyline at night; walk Helix Bridge to the Merlion after dinner</td>
+</tr>
+<tr>
+<td>Raffles Place and Singapore River</td>
+<td>Lau Pa Sat (on itinerary), bumboat cruise (on itinerary), Boat Quay, Clarke Quay, Asian Civilisations Museum</td>
+<td>Satay Street opens at Lau Pa Sat in the evening; riverside bars</td>
+</tr>
+<tr>
+<td>Outram (SingHealth, MOH)</td>
+<td>Chinatown, Maxwell Food Centre, Buddha Tooth Relic Temple, Ann Siang Hill</td>
+<td>Hawker lunch at Maxwell; temples and shophouses a few minutes' walk away</td>
+</tr>
+<tr>
+<td>Bugis (Raffles Hospital)</td>
+<td>Kampong Glam, Sultan Mosque, Haji Lane, National Gallery, Raffles Hotel</td>
+<td>Street art, Malay and Arab quarter, and the colonial civic district</td>
+</tr>
+<tr>
+<td>Kent Ridge and one-north (NUS, Synapxe)</td>
+<td>Southern Ridges walk and Henderson Waves bridge, Holland Village</td>
+<td>Short green walk with city views; casual food after the mixer</td>
+</tr>
+<tr>
+<td>Changi Airport (Wed)</td>
+<td>Jewel Changi: Rain Vortex (on itinerary), Canopy Park, Shiseido Forest Valley</td>
+<td>Arrive early for the flight and spend the time here</td>
+</tr>
+</tbody>
+</table></div>
+</article><article class="sub" id="taipei"><h3>Taipei</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Area (our visit)</th>
+<th>Nearby</th>
+<th>Why go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xinyi (TMUH, Taipei 101)</td>
+<td>Taipei 101 observatory (on itinerary), Elephant Mountain trail, Songshan Cultural and Creative Park, Raohe Night Market</td>
+<td>Elephant Mountain is a 20-minute climb to the best view of 101; Raohe is a classic night market</td>
+</tr>
+<tr>
+<td>Zhongzheng (Presidential Office)</td>
+<td>Chiang Kai-shek Memorial Hall and Liberty Square, 228 Peace Memorial Park, National Taiwan Museum, Ximending, Longshan Temple</td>
+<td>Watch the changing of the guard; Ximending for street food and youth culture</td>
+</tr>
+<tr>
+<td>Da'an (NHIA; Linjiang Night Market on itinerary)</td>
+<td>Yongkang Street, Daan Forest Park, Shida Night Market</td>
+<td>Original Din Tai Fung and mango shaved ice on Yongkang Street</td>
+</tr>
+<tr>
+<td>Zhongshan and Dadaocheng (Dentscape.AI)</td>
+<td>Dihua Street, Dadaocheng Wharf, Ningxia Night Market</td>
+<td>Old tea merchants' street, traditional medicine shops; sunset at the wharf</td>
+</tr>
+<tr>
+<td>Shilin and Beitou (Sunday)</td>
+<td>National Palace Museum (on itinerary), Shilin Night Market, Beitou Thermal Valley and Library (on itinerary), Yangmingshan</td>
+<td>Pair the museum with Shilin Night Market; Beitou's public hot spring is self-pay</td>
+</tr>
+<tr>
+<td>New Taipei day trip (Saturday)</td>
+<td>Jiufen Old Street, Shifen Waterfall, sky lanterns (all on itinerary)</td>
+<td>Bring cash and a warm layer; Jiufen's teahouses are best near dusk</td>
+</tr>
+</tbody>
+</table></div>
+</article><article class="sub" id="if-you-have-one-free-evening"><h3>If you have one free evening</h3>
+<ul>
+<li><strong>Singapore:</strong> Lau Pa Sat's Satay Street, then walk Marina Bay to the light show.</li>
+<li><strong>Taipei:</strong> Elephant Mountain at sunset, then Raohe Night Market.</li>
+</ul>
+</article></div></section><section class="band compare" id="compare"><div class="wrap"><h2>Singapore vs Taiwan at a glance</h2>
+<p>Going in, our working hypothesis: Singapore divides responsibility more cleanly on paper, but in practice both governments are moving deeper into building technology themselves. Use the table to test that at each visit.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Lens</th>
+<th>Singapore</th>
+<th>Taiwan</th>
+<th>Where we visit it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Innovation</td>
+<td>Government funds R&amp;D and runs a national HealthTech agency that also builds its own AI; private hospitals and startups compete alongside</td>
+<td>Government sets the agenda through Healthy Taiwan and NHI; private firms partner in (Google) or build around the payer</td>
+<td>NUS, Synapxe, Bot MD vs. Google, TMUH, startup panel</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>Mixed: Medisave, MediShield Life, private insurers and co-pays; MOH tightening private insurance riders</td>
+<td>Single payer covering 99.9%; an NHI payment code is often the business model</td>
+<td>Raffles, MOH vs. NHIA, Health2Sync, Roche</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>NEHR made mandatory for all licensed providers from early 2027; insurer access needs consent</td>
+<td>NHIA holds 30 years of claims data and MediCloud; access set by government</td>
+<td>Synapxe + MOH, SingHealth vs. NHIA, Google, TMUH</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>Public clusters build and scale tools (Note Buddy, Tandem, ACE-AI); HSA sandbox for regulation</td>
+<td>NHIA owns models built with Google; MOHW runs trials to decide what NHI will pay for</td>
+<td>SingHealth, Synapxe vs. Google, NHIA, aetherAI</td>
+</tr>
+</tbody>
+</table></div>
+<article class="sub" id="three-things-to-listen-for-everywhere"><h3>Three things to listen for everywhere</h3>
+<ul>
+<li><strong>Who carries the risk of a failed product.</strong> The government, the hospital, the investor or the patient.</li>
+<li><strong>Where data stops.</strong> Which boundary each speaker will not let data cross, and why.</li>
+<li><strong>The word "partner".</strong> When a speaker calls a company a partner, ask whether it is a vendor, a co-owner or a future competitor.</li>
+</ul></article></div></section></main>
+<footer>Singapore &amp; Taiwan GST briefing book · Prepared December 2026 · Check times with Real Asia before each day</footer>
+
+<script>
+{
+  // host quick-jump chips under each visits heading
+  for (const sec of document.querySelectorAll('section.singapore, section.taiwan')) {
+    const cards = sec.querySelectorAll('article.host');
+    const box = document.createElement('div'); box.className = 'jump';
+    for (const c of cards) { const a = document.createElement('a'); a.href = '#' + c.id; a.textContent = c.querySelector('h3').textContent.replace(/\s*\(.*\)$/, ''); box.appendChild(a); }
+    const h2 = sec.querySelector('h2'); h2.after(box);
+  }
+  // highlight current section in nav
+  const links = [...document.querySelectorAll('.nav a')];
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id)); } }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main section').forEach(s => io.observe(s));
+  // plane rides the arc once
+  const p = document.getElementById('fp'), pl = document.getElementById('plane');
+  if (p && pl) { const L = p.getTotalLength(); const place = t => { const a = p.getPointAtLength(L * t), b = p.getPointAtLength(Math.min(L, L * t + 1)); const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI; pl.setAttribute('transform', `translate(${a.x},${a.y}) rotate(${ang})`); };
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) place(.5); else { let t0; const go = ts => { t0 ??= ts; const t = Math.min(1, (ts - t0) / 2600) * .5; place(t); if (t < .5) requestAnimationFrame(go); }; requestAnimationFrame(go); } }
+}
+</script>
+</body>
+</html>
